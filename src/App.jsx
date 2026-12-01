@@ -195,7 +195,7 @@ function Navbar() {
       <div className="container nav-inner">
         <a href="#home" className="logo" aria-label="Home">
           <span className="logo-mark">CE</span>
-          <span className="logo-text">chanaka.dev</span>
+          <span className="logo-text">chanaka.tech</span>
         </a>
         <nav className={`nav-links${open ? " open" : ""}`}>
           {NAV.map(([id, label]) => (
