@@ -4,8 +4,8 @@ import {
   FiArrowUpRight,
   FiAlertCircle,
   FiAward,
+  FiBookOpen,
   FiCheckCircle,
-  FiClock,
   FiCpu,
   FiDownload,
   FiFolder,
@@ -111,7 +111,7 @@ function useGitHubRepos(user) {
   return { repos, error };
 }
 
-function CountUp({ to, suffix = "" }) {
+function CountUp({ to, decimals = 0, suffix = "" }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
   const [n, setN] = useState(0);
@@ -121,14 +121,14 @@ function CountUp({ to, suffix = "" }) {
     const controls = animate(0, to, {
       duration: 1.4,
       ease: EASE,
-      onUpdate: (v) => setN(Math.round(v)),
+      onUpdate: (v) => setN(Number(v.toFixed(decimals))),
     });
     return () => controls.stop();
-  }, [inView, to]);
+  }, [decimals, inView, to]);
 
   return (
     <span ref={ref}>
-      {n}
+      {n.toFixed(decimals)}
       <span className="stat-suffix">{suffix}</span>
     </span>
   );
@@ -136,7 +136,7 @@ function CountUp({ to, suffix = "" }) {
 
 const STAT_ICONS = {
   projects: <FiFolder />,
-  experience: <FiClock />,
+  cgpa: <FiBookOpen />,
   technologies: <FiCpu />,
   certifications: <FiAward />,
 };
@@ -155,7 +155,7 @@ function Stats({ liveProjects }) {
           >
             <div className="stat-icon">{STAT_ICONS[s.key]}</div>
             <strong className="stat-value">
-              <CountUp to={value} suffix={s.suffix} />
+              <CountUp to={value} decimals={s.decimals} suffix={s.suffix} />
             </strong>
             <span className="stat-label">{s.label}</span>
             <span className="stat-note">{s.note}</span>
@@ -240,7 +240,7 @@ function Hero({ liveProjects }) {
         >
           {[
             <div className="badge" key="b">
-              <span className="badge-dot" /> Open to internships
+              <span className="badge-dot" /> {profile.availability}
             </div>,
             <p className="hero-greeting" key="g">{profile.greeting}</p>,
             <h1 key="h">
@@ -391,7 +391,7 @@ function Skills() {
             </>
           }
         >
-          From Spring Boot services and React UIs to scikit-learn models and Docker.
+          From Spring Boot APIs and React interfaces to MongoDB, Postman and Docker.
         </SectionHeading>
         <div className="skills-grid">
           {skills.map((s, idx) => (
@@ -510,10 +510,10 @@ function Journey() {
               transition={{ ...reveal.transition, delay: idx * 0.08 }}
             >
               <span className="timeline-dot" />
-              <span className="timeline-period">{j.period}</span>
+              {j.period && <span className="timeline-period">{j.period}</span>}
               <h3>{j.title}</h3>
               <p className="timeline-place">{j.place}</p>
-              <p>{j.detail}</p>
+              {j.detail && <p>{j.detail}</p>}
             </motion.li>
           ))}
         </ol>
@@ -644,8 +644,8 @@ function Contact() {
               </>
             }
           >
-            I'm looking for internship opportunities in software engineering, backend, AI or
-            web development. Drop me a message — I usually reply within a day.
+            I'm looking for a software engineering internship where I can contribute to full-stack
+            development. Get in touch about a role or project.
           </SectionHeading>
           <motion.div className="contact-list" {...reveal}>
             <a href={profile.socials.email} className="contact-item">
