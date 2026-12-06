@@ -88,6 +88,19 @@ export const projects = [
     featured: true,
   },
   {
+    title: "Watchmark – TV Series Tracker",
+    type: "Personal project",
+    description:
+      "Discover shows, build a personal library and track every episode you watch.",
+    highlights: [
+      "Tracked episodes and integrated show metadata from the TMDB API",
+      "Configured separate backend and frontend services with Docker Compose",
+      "Set up GitHub Actions CI and Dependabot",
+    ],
+    tech: ["TMDB API", "MySQL", "Docker Compose", "GitHub Actions"],
+    github: "https://github.com/Chanaka02/Watchmark",
+  },
+  {
     title: "Blog Management System",
     type: "Personal project",
     description:
@@ -102,31 +115,17 @@ export const projects = [
     github: "https://github.com/Chanaka02/blog-management-system",
   },
   {
-    title: "Machine Learning Labs",
-    type: "Python · Jupyter / Colab",
+    title: "SolGuard-AI",
+    type: "Hackathon prototype",
     description:
-      "Supervised and unsupervised learning experiments, from data prep to evaluation.",
+      "A read-only Solana wallet risk agent that analyzes token holdings, liquidity and recent transactions.",
     highlights: [
-      "Trained a Random Forest on 289 patient records with an 80/20 split, achieving 84.5% test accuracy and an F1 score of approximately 0.84",
-      "Compared forests of 10–200 trees using confusion matrices and reports",
-      "Customer segmentation into 5 groups with Ward hierarchical clustering",
-      "Applied K-Means with feature scaling and the elbow method",
+      "Combines Solana RPC data, CoinGecko market data and Jupiter quotes in wallet risk reports",
+      "Monitors watched wallets for new risk flags and sends optional Telegram alerts",
+      "Saves reports and watchlists in SQLite and includes a synthetic demo",
     ],
-    tech: ["Python", "scikit-learn", "pandas", "Seaborn"],
-    github: "https://github.com/Chanaka02/Machine-Learning-lab",
-  },
-  {
-    title: "Watchmark – TV Series Tracker",
-    type: "Personal project",
-    description:
-      "Discover shows, build a personal library and track every episode you watch.",
-    highlights: [
-      "Tracked episodes and integrated show metadata from the TMDB API",
-      "Configured separate backend and frontend services with Docker Compose",
-      "Set up GitHub Actions CI and Dependabot",
-    ],
-    tech: ["TMDB API", "MySQL", "Docker Compose", "GitHub Actions"],
-    github: "https://github.com/Chanaka02/Watchmark",
+    tech: ["Python", "FastAPI", "SQLite", "Solana RPC", "CoinGecko API", "Jupiter", "Docker"],
+    github: "https://github.com/Chanaka02/SolGuard-AI",
   },
 ];
 
